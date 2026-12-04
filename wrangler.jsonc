@@ -1,0 +1,9 @@
+{
+  // Site estático: o Cloudflare publica a pasta site/ como está, sem etapa de build.
+  "name": "precifica3d",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
