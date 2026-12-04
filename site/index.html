@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de preço de impressão 3D com taxas da Shopee e do Mercado Livre | Precifica3D</title>
+<meta name="description" content="Calcule o custo de cada peça impressa em 3D (filamento, energia, desgaste, mão de obra e falhas) e o preço de venda que mantém sua margem depois das taxas da Shopee e do Mercado Livre.">
+
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de preço de impressão 3D","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Precifica<span>3D</span></a>
+  <nav><a href="./">Calculadora</a><a href="filamento.html">Conversor de filamento</a><a href="guia-precificacao.html">Como precificar</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Calculadora de preço de impressão 3D</h1>
+  <p class="lead">Informe os dados do fatiador e da sua impressora. A calculadora mostra quanto a peça custa e o menor preço que mantém a sua margem em cada canal de venda, já descontando as taxas da Shopee e do Mercado Livre.</p>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <fieldset><legend>A peça (dados do fatiador)</legend>
+        <div class="row">
+          <label>Peso de filamento (g)<input name="pesoG" type="number" step="0.1" min="0" value="50"></label>
+          <label>Preço do rolo por kg (R$)<input name="precoKg" type="number" step="0.01" min="0" value="120"></label>
+        </div>
+        <div class="row">
+          <label>Tempo de impressão (horas)<input name="horas" type="number" step="1" min="0" value="3"></label>
+          <label>(minutos)<input name="minutos" type="number" step="1" min="0" max="59" value="0"></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Sua operação</legend>
+        <div class="row">
+          <label>Potência média da impressora (W)<input name="potenciaW" type="number" step="1" min="0" value="150"></label>
+          <label>Tarifa de energia (R$/kWh)<input name="tarifaKwh" type="number" step="0.01" min="0" value="1.00"></label>
+        </div>
+        <div class="row">
+          <label>Mão de obra por peça (min)<input name="maoDeObraMin" type="number" step="1" min="0" value="15"></label>
+          <label>Valor da sua hora (R$)<input name="valorHora" type="number" step="0.01" min="0" value="30"></label>
+        </div>
+        <div class="row">
+          <label>Embalagem por peça (R$)<input name="embalagem" type="number" step="0.01" min="0" value="2"></label>
+          <label>Taxa de falhas (%)<input name="taxaFalhaPct" type="number" step="1" min="0" value="10"></label>
+        </div>
+        <details><summary>Desgaste da impressora</summary>
+          <div class="row">
+            <label>Valor da impressora (R$)<input name="valorImpressora" type="number" step="1" min="0" value="4000"></label>
+            <label>Vida útil estimada (horas)<input name="vidaUtilH" type="number" step="100" min="0" value="5000"></label>
+          </div>
+          <label>Manutenção e peças (R$ por hora)<input name="manutencaoH" type="number" step="0.01" min="0" value="0.20"></label>
+        </details>
+      </fieldset>
+
+      <fieldset><legend>Venda</legend>
+        <div class="row">
+          <label>Margem de lucro desejada (% do preço)<input name="margemPct" type="number" step="1" min="0" max="90" value="30"></label>
+          <label>Imposto sobre a venda (%)<input name="impostoPct" type="number" step="0.1" min="0" value="0"></label>
+        </div>
+        <label>Já vende essa peça? Preço atual (R$, opcional)<input name="precoAtual" type="number" step="0.01" min="0" value=""></label>
+        <details><summary>Ajustar taxas dos canais</summary>
+          <div class="row">
+            <label>ML Clássico (% da categoria)<input name="mlClassicoPct" type="number" step="0.5" min="10" max="14" value="12"></label>
+            <label>ML Premium (% da categoria)<input name="mlPremiumPct" type="number" step="0.5" min="15" max="19" value="17"></label>
+          </div>
+          <div class="row">
+            <label>ML: custo por unidade abaixo de R$ 79 (R$)<input name="mlCustoUnidade" type="number" step="0.01" min="0" value="6.50"></label>
+            <label>ML: frete que você paga acima de R$ 79 (R$)<input name="mlFreteAcima" type="number" step="0.01" min="0" value="0"></label>
+          </div>
+          <div class="row">
+            <label>Venda direta: taxa do pagamento (%)<input name="diretaPct" type="number" step="0.1" min="0" value="0"></label>
+            <label>Venda direta: custo fixo (R$)<input name="diretaFixo" type="number" step="0.01" min="0" value="0"></label>
+          </div>
+          <label class="check"><input name="cpfAltoVolume" type="checkbox"> Vendo na Shopee como CPF com mais de 450 pedidos em 90 dias (+R$ 3 por item)</label>
+        </details>
+      </fieldset>
+    </form>
+
+    <section>
+      <div class="card">
+        <div class="muted">Custo de produção por peça</div>
+        <div class="big" id="custoTotal">—</div>
+        <table id="custoTabela" aria-label="Composição do custo"></table>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="muted">Preço mínimo para a sua margem, por canal</div>
+        <table id="canaisTabela" aria-label="Preço por canal"></table>
+        <p class="muted" id="notaCanais"></p>
+        <div id="atualBox" class="hidden">
+          <div class="muted" style="margin-top:10px">No seu preço atual</div>
+          <table id="atualTabela"></table>
+        </div>
+      </div>
+      <div class="card hidden" id="ofertaBox" style="margin-top:16px">
+        <strong id="ofertaTitulo"></strong>
+        <p class="muted">Cadastre todos os seus produtos, filamentos e impressoras, compare canais lado a lado e acompanhe o lucro do mês. Funciona no Excel e no Google Planilhas.</p>
+        <a class="cta" id="ofertaLink" rel="nofollow sponsored" href="#">Ver a planilha</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="note" style="margin-top:20px">Taxas conferidas em <span id="dataTabelas"></span>. Shopee: 20% + R$ 4,50 até R$ 79,99; 14% + R$ 16, R$ 20 ou R$ 26 nas faixas acima. Mercado Livre: 10% a 14% no Clássico e 15% a 19% no Premium, conforme a categoria, mais o custo de envio. As plataformas mudam as regras: confira sempre na sua Central do Vendedor.</div>
+
+  <section id="recomendadosBox" class="hidden">
+    <h2>Materiais que aparecem nas contas</h2>
+    <p class="muted">Links de afiliado: se você comprar por eles, o site recebe uma comissão, sem custo extra para você.</p>
+    <div class="grid" id="recomendados"></div>
+  </section>
+
+  <h2>Como a calculadora chega ao preço</h2>
+  <p>O custo soma filamento (peso × preço por grama), energia (potência × horas × tarifa), desgaste da impressora (valor ÷ vida útil × horas), manutenção, mão de obra e embalagem, mais uma reserva para peças que falham. O preço sugerido é o menor valor em que sobra a margem escolhida depois da taxa do canal e do imposto. Na Shopee a taxa muda por faixa de preço, então a calculadora testa cada faixa e escolhe o menor preço que funciona. O passo a passo completo está no <a href="guia-precificacao.html">guia de precificação</a>.</p>
+
+  <h2>Perguntas frequentes</h2>
+  <h3>Por que o preço na Shopee pula de repente?</h3>
+  <p>Acima de R$ 79,99 a taxa fixa da Shopee passa de R$ 4,50 para R$ 16. Uma peça que precisaria custar R$ 82 rende menos que uma de R$ 79,90. A calculadora já evita esse degrau.</p>
+  <h3>Que margem usar?</h3>
+  <p>Margem é o que sobra depois de pagar tudo, inclusive a sua hora. Se o valor da sua hora já está no custo, 20% a 30% é um ponto de partida comum; peças personalizadas costumam aceitar mais.</p>
+  <h3>Preciso colocar imposto?</h3>
+  <p>Se você vende como MEI, o imposto é a guia fixa mensal (DAS) e não um percentual por venda: deixe 0%. No Simples Nacional, use a alíquota do seu anexo.</p>
+</main>
+
+<footer><div class="wrap">
+  <a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a><a href="guia-precificacao.html">Guia de precificação</a>
+  <p>Precifica3D é uma ferramenta gratuita e independente, sem vínculo com Shopee, Mercado Livre ou fabricantes. Os resultados são estimativas.</p>
+</div></footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+</body>
+</html>

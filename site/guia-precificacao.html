@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como precificar impressão 3D para vender na Shopee e no Mercado Livre | Precifica3D</title>
+<meta name="description" content="Passo a passo para calcular o custo real de uma peça impressa em 3D e chegar a um preço que mantém a margem depois das taxas dos marketplaces, com exemplo numérico.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Precifica<span>3D</span></a>
+  <nav><a href="./">Calculadora</a><a href="filamento.html">Conversor de filamento</a><a href="guia-precificacao.html">Como precificar</a></nav>
+</div></header>
+<main class="wrap"><article>
+  <h1>Como precificar impressão 3D para vender</h1>
+  <p class="lead">O erro mais comum é cobrar "o filamento mais um pouco". Filamento costuma ser menos da metade do custo de uma peça vendida em marketplace. Este guia mostra o cálculo completo, com um exemplo do começo ao fim.</p>
+
+  <h2>1. Os sete custos de uma peça</h2>
+  <ol>
+    <li><strong>Filamento:</strong> peso da peça (com suportes) × preço por grama. Rolo de R$ 120 por kg dá R$ 0,12 por grama.</li>
+    <li><strong>Energia:</strong> potência média em watts ÷ 1000 × horas × tarifa. A potência média de uma impressora de mesa fica bem abaixo da potência da fonte, porque a mesa aquecida só puxa forte no começo.</li>
+    <li><strong>Desgaste da impressora:</strong> valor da impressora ÷ horas de vida útil esperadas × horas da peça.</li>
+    <li><strong>Manutenção:</strong> bicos, correias, PEI e lubrificação, convertidos em reais por hora.</li>
+    <li><strong>Mão de obra:</strong> tempo de preparo, retirada de suporte, acabamento e embalagem × o valor da sua hora.</li>
+    <li><strong>Falhas:</strong> uma reserva percentual para as impressões que dão errado.</li>
+    <li><strong>Embalagem:</strong> caixa, plástico bolha, etiqueta.</li>
+  </ol>
+
+  <h2>2. Exemplo: um suporte de headset</h2>
+  <div class="card">
+    <p>Peça de 50 g, 3 horas de impressão, impressora de R$ 4.000 com vida útil de 5.000 horas, potência média de 150 W, energia a R$ 1,00 por kWh, 15 minutos de mão de obra a R$ 30 por hora, 10% de falhas e R$ 2 de embalagem.</p>
+    <table>
+      <tr><th>Item</th><th>Conta</th><th>Valor</th></tr>
+      <tr><td>Filamento</td><td>50 g × R$ 0,12</td><td>R$ 6,00</td></tr>
+      <tr><td>Energia</td><td>0,15 kW × 3 h × R$ 1,00</td><td>R$ 0,45</td></tr>
+      <tr><td>Desgaste</td><td>R$ 4.000 ÷ 5.000 h × 3 h</td><td>R$ 2,40</td></tr>
+      <tr><td>Manutenção</td><td>R$ 0,20 × 3 h</td><td>R$ 0,60</td></tr>
+      <tr><td>Mão de obra</td><td>15 min × R$ 30/h</td><td>R$ 7,50</td></tr>
+      <tr><td>Falhas</td><td>10% de R$ 16,95</td><td>R$ 1,70</td></tr>
+      <tr><td>Embalagem</td><td></td><td>R$ 2,00</td></tr>
+      <tr><td><strong>Custo total</strong></td><td></td><td><strong>R$ 20,65</strong></td></tr>
+    </table>
+    <p class="muted">O filamento é R$ 6,00 de R$ 20,65: menos de um terço do custo.</p>
+  </div>
+
+  <h2>3. Do custo ao preço: a taxa entra no cálculo</h2>
+  <p>A taxa do marketplace é uma porcentagem do preço mais um valor fixo. Por isso não basta somar a taxa ao custo: ela cresce junto com o preço. A conta que fecha é:</p>
+  <p class="formula">preço = (custo + taxa fixa) ÷ (1 − taxa % − imposto % − margem %)</p>
+  <p>Na Shopee, para peças até R$ 79,99, a taxa é 20% + R$ 4,50. Com margem de 20% e sem imposto por venda:</p>
+  <p class="formula">(20,65 + 4,50) ÷ (1 − 0,20 − 0,20) = R$ 41,91</p>
+  <p>Conferindo: a Shopee fica com R$ 12,88, sobram R$ 29,03, menos o custo de R$ 20,65 dá R$ 8,38 de lucro, que são 20% de R$ 41,91.</p>
+
+  <h2>4. O degrau dos R$ 80 na Shopee</h2>
+  <p>A partir de R$ 80 a parte fixa da taxa sobe de R$ 4,50 para R$ 16. Uma peça vendida a R$ 82 paga R$ 27,48 de taxa, contra R$ 20,48 de uma vendida a R$ 79,90. Se o preço calculado cair logo acima de R$ 80, vale mais baixar para R$ 79,90 ou subir até onde a margem volte. A <a href="./">calculadora</a> faz essa escolha sozinha.</p>
+
+  <h2>5. Mercado Livre: Clássico ou Premium</h2>
+  <p>O Clássico cobra de 10% a 14% e o Premium de 15% a 19%, conforme a categoria; o Premium oferece parcelamento sem juros ao comprador. Abaixo de R$ 79 entra um custo por unidade que depende do peso e da forma de envio; acima de R$ 79, o frete grátis passa a pesar no seu bolso. Simule os dois antes de escolher.</p>
+
+  <h2>6. Revise a cada troca de filamento ou de tabela</h2>
+  <p>Um rolo mais caro, uma conta de luz nova ou uma mudança de taxa da plataforma mudam o preço certo. Guarde os dados de cada peça e refaça a conta quando algo mudar.</p>
+  <p><a class="cta" href="./">Calcular o preço da minha peça</a></p>
+  <p class="muted">Taxas conferidas em 04/12/2026 nas regras públicas das plataformas. Confirme na sua Central do Vendedor antes de mudar preços.</p>
+</article></main>
+<footer><div class="wrap">
+  <a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a>
+  <p>Precifica3D é uma ferramenta gratuita e independente. Os resultados são estimativas.</p>
+</div></footer>
+</body>
+</html>

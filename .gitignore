@@ -1,0 +1,4 @@
+tests/*.png
+produto/
+node_modules/
+build_planilha.py

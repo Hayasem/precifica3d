@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversor de filamento: gramas para metros (PLA, PETG, ABS) | Precifica3D</title>
+<meta name="description" content="Converta gramas de filamento em metros e metros em gramas para PLA, PETG, ABS, ASA, TPU e Nylon, em 1,75 mm ou 2,85 mm, e veja quantas peças um rolo rende.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Precifica<span>3D</span></a>
+  <nav><a href="./">Calculadora</a><a href="filamento.html">Conversor de filamento</a><a href="guia-precificacao.html">Como precificar</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Conversor de filamento: gramas e metros</h1>
+  <p class="lead">O fatiador mostra o consumo em gramas ou em metros, e o rolo é vendido por peso. Converta entre os dois e veja quantas peças cabem em um rolo.</p>
+  <div class="grid">
+    <form class="card" id="conv" autocomplete="off">
+      <div class="row">
+        <label>Material<select name="material"></select></label>
+        <label>Diâmetro<select name="diametro"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></label>
+      </div>
+      <label>Densidade (g/cm³)<input name="densidade" type="number" step="0.01" min="0.5"></label>
+      <div class="row">
+        <label>Gramas<input name="gramas" type="number" step="0.1" min="0" value="1000"></label>
+        <label>Metros<input name="metros" type="number" step="0.01" min="0"></label>
+      </div>
+      <div class="row">
+        <label>Peso do rolo (g)<input name="rolo" type="number" step="1" min="0" value="1000"></label>
+        <label>Gramas por peça<input name="porPeca" type="number" step="0.1" min="0" value="50"></label>
+      </div>
+    </form>
+    <section class="card">
+      <div class="muted">Resultado</div>
+      <div class="big" id="res">—</div>
+      <p id="rende" class="muted"></p>
+      <p class="muted">Densidades típicas. A de cada marca pode variar um pouco; use a da embalagem quando houver.</p>
+    </section>
+  </div>
+  <h2>Como a conversão é feita</h2>
+  <p>Um fio de filamento é um cilindro. O volume de 1 metro é π × raio² × 100 cm, e a massa é esse volume vezes a densidade do material. Em PLA de 1,75 mm, 1 metro pesa cerca de 3 gramas, então um rolo de 1 kg tem perto de 335 metros.</p>
+  <p>Para saber o custo do filamento de uma peça, leve o peso para a <a href="./">calculadora de preço</a>.</p>
+</main>
+<footer><div class="wrap">
+  <a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a>
+  <p>Precifica3D é uma ferramenta gratuita e independente. Os resultados são estimativas.</p>
+</div></footer>
+<script src="assets/calc.js"></script>
+<script>
+(function(){
+  var P = window.Precifica3D, f = document.getElementById("conv"), ultimo = "gramas";
+  Object.keys(P.DENSIDADES).forEach(function(m){ var o=document.createElement("option"); o.value=m; o.textContent=m; f.material.appendChild(o); });
+  f.densidade.value = P.DENSIDADES.PLA;
+  var n = function(v){ return parseFloat(String(v).replace(",", ".")) || 0; };
+  var fmt = function(v,d){ return v.toLocaleString("pt-BR",{maximumFractionDigits:d}); };
+  function calc(){
+    var d = n(f.diametro.value), den = n(f.densidade.value);
+    if (ultimo === "gramas") f.metros.value = P.gramasParaMetros(n(f.gramas.value), d, den).toFixed(2);
+    else f.gramas.value = P.metrosParaGramas(n(f.metros.value), d, den).toFixed(1);
+    document.getElementById("res").textContent = fmt(n(f.gramas.value),1) + " g = " + fmt(n(f.metros.value),2) + " m";
+    var pp = n(f.porPeca.value);
+    document.getElementById("rende").textContent = pp > 0 ? "Um rolo de " + fmt(n(f.rolo.value),0) + " g rende " + Math.floor(n(f.rolo.value)/pp) + " peças de " + fmt(pp,1) + " g (" + fmt(P.gramasParaMetros(n(f.rolo.value), d, den),0) + " m no rolo)." : "";
+  }
+  f.addEventListener("input", function(ev){
+    if (ev.target.name === "material") f.densidade.value = P.DENSIDADES[f.material.value];
+    if (ev.target.name === "metros") ultimo = "metros"; else if (ev.target.name === "gramas") ultimo = "gramas";
+    calc();
+  });
+  f.addEventListener("change", function(ev){ if (ev.target.name === "material") { f.densidade.value = P.DENSIDADES[f.material.value]; calc(); } });
+  calc();
+})();
+</script>
+</body>
+</html>
