@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: __BASE_URL__/sitemap.xml
+Sitemap: https://precifica3d.pages.dev/sitemap.xml
