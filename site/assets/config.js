@@ -2,7 +2,7 @@
    Preenchidos pelo operador (Claude) quando o proprietário informar os dados. */
 window.P3D_CONFIG = {
   // Link de checkout da planilha completa (Kiwify ou Hotmart). Vazio = oferta oculta.
-  produtoUrl: "",
+  produtoUrl: "https://pay.kiwify.com.br/ovuya6M",
   produtoNome: "Planilha Precifica3D Completa",
   produtoPreco: "R$ 19,90",
 
