@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de impressão 3D em resina: custo por peça | Precifica3D</title>
+<meta name="description" content="Calcule o custo de uma peça impressa em resina: resina por ml, álcool isopropílico, luvas, FEP, desgaste da tela, energia e falhas, com o preço sugerido para Shopee, Mercado Livre e venda direta.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Precifica<span>3D</span></a>
+  <nav><a href="./">Calculadora</a><a href="resina.html">Resina</a><a href="filamento.html">Conversor de filamento</a><a href="guia-precificacao.html">Como precificar</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Calculadora de impressão 3D em resina</h1>
+  <p class="lead">Na resina, o frasco é só parte da conta. Álcool, luvas, FEP e a tela LCD se gastam a cada bandeja. Informe a bandeja inteira e veja o custo real de cada peça e o preço para vender.</p>
+  <div class="grid">
+    <form class="card" id="resina" autocomplete="off">
+      <fieldset>
+        <legend>Peça e resina</legend>
+        <div class="row">
+          <label>Volume da peça no fatiador (ml)<input name="volumeMl" type="number" step="0.1" min="0" value="25"></label>
+          <label>Perda e sobras (%)<input name="perdaPct" type="number" step="1" min="0" value="10"></label>
+        </div>
+        <div class="row">
+          <label>Preço do frasco (R$)<input name="precoFrasco" type="number" step="0.01" min="0" value="150"></label>
+          <label>Conteúdo do frasco<input name="conteudoFrasco" type="number" step="1" min="0" value="1000"></label>
+        </div>
+        <div class="row">
+          <label>Unidade do frasco<select name="unidadeFrasco"><option value="g">gramas</option><option value="ml">ml</option></select></label>
+          <label>Densidade (g/ml)<input name="densidade" type="number" step="0.01" min="0.5" value="1.10"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Bandeja (uma impressão)</legend>
+        <div class="row">
+          <label>Peças na bandeja<input name="pecasBandeja" type="number" step="1" min="1" value="4"></label>
+          <label>Potência da impressora (W)<input name="potenciaW" type="number" step="1" min="0" value="70"></label>
+        </div>
+        <div class="row">
+          <label>Tempo de impressão (h)<input name="horas" type="number" step="1" min="0" value="4"></label>
+          <label>Minutos<input name="minutos" type="number" step="1" min="0" max="59" value="0"></label>
+        </div>
+        <label>Tarifa de energia (R$/kWh)<input name="tarifaKwh" type="number" step="0.01" min="0" value="1.00"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Consumíveis e desgaste</legend>
+        <div class="row">
+          <label>Tela LCD (R$)<input name="precoTela" type="number" step="0.01" min="0" value="400"></label>
+          <label>Vida da tela (horas)<input name="vidaTelaH" type="number" step="1" min="0" value="2000"></label>
+        </div>
+        <div class="row">
+          <label>Filme FEP (R$)<input name="precoFep" type="number" step="0.01" min="0" value="60"></label>
+          <label>Impressões por FEP<input name="vidaFep" type="number" step="1" min="0" value="30"></label>
+        </div>
+        <div class="row">
+          <label>Álcool isopropílico (R$/litro)<input name="precoLitroAlcool" type="number" step="0.01" min="0" value="40"></label>
+          <label>Bandejas lavadas por litro<input name="bandejasPorLitro" type="number" step="1" min="0" value="8"></label>
+        </div>
+        <div class="row">
+          <label>Caixa de luvas (R$)<input name="precoCaixaLuvas" type="number" step="0.01" min="0" value="40"></label>
+          <label>Luvas na caixa (unidades)<input name="luvasNaCaixa" type="number" step="1" min="0" value="100"></label>
+        </div>
+        <label>Pares de luvas por bandeja<input name="paresPorBandeja" type="number" step="1" min="0" value="1"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Por peça</legend>
+        <div class="row">
+          <label>Pós-processamento (min)<input name="maoDeObraMin" type="number" step="1" min="0" value="10"></label>
+          <label>Valor da sua hora (R$)<input name="valorHora" type="number" step="0.01" min="0" value="30"></label>
+        </div>
+        <div class="row">
+          <label>Reserva para falhas (%)<input name="taxaFalhaPct" type="number" step="1" min="0" value="10"></label>
+          <label>Embalagem (R$)<input name="embalagem" type="number" step="0.01" min="0" value="2"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Venda</legend>
+        <div class="row">
+          <label>Margem desejada (%)<input name="margemPct" type="number" step="1" min="0" value="30"></label>
+          <label>Imposto por venda (%)<input name="impostoPct" type="number" step="0.1" min="0" value="0"></label>
+        </div>
+      </fieldset>
+    </form>
+    <section>
+      <div class="card">
+        <div class="muted">Custo de cada peça</div>
+        <div class="big" id="custoTotal">—</div>
+        <p class="muted" id="custoMl"></p>
+        <table id="custoTabela"></table>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="muted">Preço sugerido por canal</div>
+        <table id="canaisTabela"></table>
+        <p class="muted">Mercado Livre com <span id="mlPadrao"></span>. Para ajustar a categoria e o frete, use a <a href="./">calculadora completa</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <h2>Como cada custo é calculado</h2>
+  <p><strong>Resina:</strong> o preço do frasco dividido pelos ml que ele tem. Se o frasco é vendido em gramas (o "1 kg" comum), a calculadora converte pela densidade, que fica em torno de 1,1 g/ml nas resinas padrão; use a da ficha técnica da sua. Ao volume da peça somamos a perda: resina que escorre, que fica no filtro, no fundo do tanque e nas luvas.</p>
+  <p><strong>Volume da peça:</strong> use o que o fatiador mostra depois de colocar os suportes. Suporte também é resina paga, e em peças pequenas pode ser boa parte do volume.</p>
+  <p><strong>Itens da bandeja:</strong> energia, desgaste da tela, FEP, álcool e luvas são gastos por impressão, não por peça. Por isso entram divididos pelas peças da bandeja. Encher a bandeja é o jeito mais simples de baixar o custo de cada peça.</p>
+  <p><strong>Tela LCD:</strong> a tela tem vida útil em horas de exposição e custa caro para trocar. Dividimos o preço pela vida útil e multiplicamos pelo tempo da impressão. Confira a vida informada pelo fabricante da sua impressora.</p>
+  <p><strong>Falhas:</strong> uma peça que solta da plataforma ou racha na cura gasta resina e tempo. A reserva é um percentual sobre os outros custos; ajuste pelo seu histórico.</p>
+  <p>Os valores iniciais são só exemplos. Troque pelos preços que você paga.</p>
+  <h2>Do custo ao preço</h2>
+  <p>A tabela de canais usa as mesmas regras da <a href="./">calculadora de preço</a>: procura o menor preço que mantém a margem depois da taxa e do imposto, e evita os degraus de faixa da Shopee. O <a href="guia-precificacao.html">guia de precificação</a> explica a conta passo a passo.</p>
+  <p class="muted">Taxas conferidas em <span id="dataTabelas"></span>. Confirme na sua Central do Vendedor antes de mudar preços.</p>
+</main>
+<footer><div class="wrap">
+  <a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a>
+  <p>Precifica3D é uma ferramenta gratuita e independente. Os resultados são estimativas.</p>
+</div></footer>
+<script src="assets/calc.js"></script>
+<script>
+(function(){
+  var P = window.Precifica3D, f = document.getElementById("resina"), CHAVE = "p3d-resina-v1";
+  var brl = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+  var fmt = function(v,d){ return v.toLocaleString("pt-BR",{maximumFractionDigits:d}); };
+  var ML = P.TABELAS.mercadoLivre;
+  function ler(){ var e = {}; Array.prototype.forEach.call(f.elements, function(el){ if (el.name) e[el.name] = el.value; }); return e; }
+  try {
+    var s = JSON.parse(localStorage.getItem(CHAVE) || "null");
+    if (s) Object.keys(s).forEach(function(k){ if (f.elements[k]) f.elements[k].value = s[k]; });
+  } catch (err) { /* armazenamento indisponível: segue com os padrões */ }
+  var d = P.TABELAS.atualizadoEm.split("-");
+  document.getElementById("dataTabelas").textContent = d[2] + "/" + d[1] + "/" + d[0];
+  document.getElementById("mlPadrao").textContent = fmt(ML.classico.pctPadrao*100,1) + "% no Clássico, " + fmt(ML.premium.pctPadrao*100,1) +
+    "% no Premium e " + brl(ML.custoUnidadePadrao) + " por unidade abaixo de " + brl(ML.limiteCustoFixo);
+  function render(){
+    var e = ler();
+    try { localStorage.setItem(CHAVE, JSON.stringify(e)); } catch (err) {}
+    var c = P.custoResina(e);
+    document.getElementById("custoTotal").textContent = brl(c.total);
+    document.getElementById("custoMl").textContent = "Resina a " + brl(c.precoMl) + " por ml; " + fmt(c.volumeTotal,1) + " ml por peça com a perda.";
+    var linhas = [["Resina", c.resina], ["Energia", c.energia], ["Desgaste da tela LCD", c.tela], ["Filme FEP", c.fep],
+      ["Álcool isopropílico", c.alcool], ["Luvas", c.luvas], ["Pós-processamento", c.maoDeObra], ["Reserva para falhas", c.falhas], ["Embalagem", c.embalagem]];
+    document.getElementById("custoTabela").innerHTML = linhas.map(function(l){ return "<tr><td>" + l[0] + "</td><td>" + brl(l[1]) + "</td></tr>"; }).join("");
+    var venda = { mlClassicoPct: ML.classico.pctPadrao*100, mlPremiumPct: ML.premium.pctPadrao*100, mlCustoUnidade: ML.custoUnidadePadrao, mlFreteAcima: 0, diretaPct: 0, diretaFixo: 0, cpfAltoVolume: false };
+    var margem = parseFloat(String(e.margemPct).replace(",", ".")) || 0, imposto = parseFloat(String(e.impostoPct).replace(",", ".")) || 0;
+    var h = "<tr><th>Canal</th><th>Preço</th><th>Taxa</th><th>Lucro</th></tr>";
+    P.CANAIS.forEach(function(k){
+      var faixas = P.faixasCanal(k.id, venda), p = P.precoSugerido(c.total, faixas, margem, imposto);
+      if (p === null) { h += "<tr><td>" + k.nome + "</td><td colspan='3' class='neg'>margem impossível nesse canal</td></tr>"; return; }
+      var r = P.resultadoNoPreco(p, c.total, faixas, imposto);
+      h += "<tr><td>" + k.nome + "</td><td>" + brl(r.preco) + "</td><td>" + brl(r.taxa) + "</td><td>" + brl(r.lucro) + "</td></tr>";
+    });
+    document.getElementById("canaisTabela").innerHTML = h;
+  }
+  f.addEventListener("input", render);
+  f.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

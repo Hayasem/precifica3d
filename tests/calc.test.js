@@ -58,4 +58,30 @@ const metros = P.gramasParaMetros(1000, 1.75, 1.24);
 assert.ok(metros > 330 && metros < 340, `1 kg PLA = ${metros} m`);
 close(P.metrosParaGramas(metros, 1.75, 1.24), 1000, "ida e volta");
 
-console.log("Todos os testes passaram:", 9, "grupos");
+// 10. Calculadora de resina, conferida à mão
+const resinaBase = {
+  volumeMl: 25, perdaPct: 10, precoFrasco: 150, conteudoFrasco: 1000, unidadeFrasco: "g", densidade: 1.1,
+  pecasBandeja: 4, horas: 4, minutos: 0, potenciaW: 70, tarifaKwh: 1.0,
+  precoTela: 400, vidaTelaH: 2000, precoFep: 60, vidaFep: 30,
+  precoLitroAlcool: 40, bandejasPorLitro: 8, precoCaixaLuvas: 40, luvasNaCaixa: 100, paresPorBandeja: 1,
+  maoDeObraMin: 10, valorHora: 30, taxaFalhaPct: 10, embalagem: 2
+};
+const rz = P.custoResina(resinaBase);
+close(rz.precoMl, 0.165, "preço por ml (frasco em gramas)");
+close(rz.resina, 4.5375, "resina");
+close(rz.energia, 0.07, "energia por peça");
+close(rz.tela, 0.20, "desgaste da tela");
+close(rz.fep, 0.50, "FEP");
+close(rz.alcool, 1.25, "álcool isopropílico");
+close(rz.luvas, 0.20, "luvas");
+close(rz.maoDeObra, 5.00, "mão de obra");
+close(rz.falhas, 1.17575, "falhas");
+close(rz.total, 14.93325, "total resina");
+// Frasco em ml: R$ 100 / 500 ml = R$ 0,20 por ml, sem depender da densidade
+close(P.custoResina(Object.assign({}, resinaBase, { unidadeFrasco: "ml", precoFrasco: 100, conteudoFrasco: 500 })).precoMl, 0.20, "preço por ml (frasco em ml)");
+// Peças por bandeja zerado conta como 1; vidas zeradas não geram divisão por zero
+const rz0 = P.custoResina(Object.assign({}, resinaBase, { pecasBandeja: 0, vidaTelaH: 0, vidaFep: 0 }));
+assert.strictEqual(rz0.pecas, 1, "bandeja mínima de 1 peça");
+assert.ok(isFinite(rz0.total) && rz0.tela === 0 && rz0.fep === 0, "vidas zeradas");
+
+console.log("Todos os testes passaram:", 10, "grupos");

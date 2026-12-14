@@ -1,6 +1,6 @@
 # Precifica3D
 
-Ferramentas gratuitas para quem imprime em 3D e vende as peças: calculadora de preço com as taxas da Shopee e do Mercado Livre, conversor de filamento e guia de precificação.
+Ferramentas gratuitas para quem imprime em 3D e vende as peças: calculadora de preço com as taxas da Shopee e do Mercado Livre, calculadora de resina, conversor de filamento e guia de precificação.
 
 - `site/` — o site estático publicado (sem etapa de build).
 - `site/assets/calc.js` — toda a lógica de cálculo e as tabelas de taxas (com data de conferência).

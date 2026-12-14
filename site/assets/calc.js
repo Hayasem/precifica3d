@@ -4,7 +4,7 @@
 
   // Tabelas conferidas em 04/12/2026. Atualizadas pela rotina semanal quando as plataformas mudam.
   var TABELAS = {
-    atualizadoEm: "2026-12-04",
+    atualizadoEm: "2026-12-13",
     shopee: {
       // Política de comissão para vendedores CNPJ e CPF (vigente desde 01/10/2026)
       faixas: [
@@ -129,8 +129,39 @@
     return m * 100 * Math.PI * r * r * densidade;
   }
 
+  // Calculadora de resina: custo de uma peça impressa em resina (MSLA).
+  // Itens por bandeja (energia, tela, FEP, álcool, luvas) são divididos pelas peças da bandeja.
+  function custoResina(e) {
+    var pecas = Math.max(1, Math.floor(num(e.pecasBandeja, 1)));
+    var horas = num(e.horas) + num(e.minutos) / 60;
+    var conteudo = num(e.conteudoFrasco);
+    var densidade = num(e.densidade, 1.1);
+    var mlNoFrasco = e.unidadeFrasco === "g" ? (densidade > 0 ? conteudo / densidade : 0) : conteudo;
+    var precoMl = mlNoFrasco > 0 ? num(e.precoFrasco) / mlNoFrasco : 0;
+    var volumeTotal = num(e.volumeMl) * (1 + num(e.perdaPct) / 100);
+    var resina = volumeTotal * precoMl;
+    var energia = num(e.potenciaW) / 1000 * horas * num(e.tarifaKwh) / pecas;
+    var vidaTela = num(e.vidaTelaH);
+    var tela = vidaTela > 0 ? num(e.precoTela) / vidaTela * horas / pecas : 0;
+    var vidaFep = num(e.vidaFep);
+    var fep = vidaFep > 0 ? num(e.precoFep) / vidaFep / pecas : 0;
+    var bandejasLitro = num(e.bandejasPorLitro);
+    var alcool = bandejasLitro > 0 ? num(e.precoLitroAlcool) / bandejasLitro / pecas : 0;
+    var unidadesCaixa = num(e.luvasNaCaixa);
+    var luvas = unidadesCaixa > 0 ? num(e.precoCaixaLuvas) / unidadesCaixa * 2 * num(e.paresPorBandeja) / pecas : 0;
+    var maoDeObra = num(e.maoDeObraMin) / 60 * num(e.valorHora);
+    var subtotal = resina + energia + tela + fep + alcool + luvas + maoDeObra;
+    var falhas = subtotal * num(e.taxaFalhaPct) / 100;
+    var embalagem = num(e.embalagem);
+    return {
+      pecas: pecas, horas: horas, precoMl: precoMl, volumeTotal: volumeTotal,
+      resina: resina, energia: energia, tela: tela, fep: fep, alcool: alcool, luvas: luvas,
+      maoDeObra: maoDeObra, falhas: falhas, embalagem: embalagem, total: subtotal + falhas + embalagem
+    };
+  }
+
   var api = {
-    TABELAS: TABELAS, CANAIS: CANAIS, DENSIDADES: DENSIDADES,
+    TABELAS: TABELAS, CANAIS: CANAIS, DENSIDADES: DENSIDADES, custoResina: custoResina,
     custoPeca: custoPeca, faixasCanal: faixasCanal, taxaNoPreco: taxaNoPreco,
     precoSugerido: precoSugerido, resultadoNoPreco: resultadoNoPreco, calcular: calcular,
     gramasParaMetros: gramasParaMetros, metrosParaGramas: metrosParaGramas
