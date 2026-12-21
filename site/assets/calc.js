@@ -4,7 +4,7 @@
 
   // Tabelas conferidas em 04/12/2026. Atualizadas pela rotina semanal quando as plataformas mudam.
   var TABELAS = {
-    atualizadoEm: "2026-12-13",
+    atualizadoEm: "2026-12-20",
     shopee: {
       // Política de comissão para vendedores CNPJ e CPF (vigente desde 01/10/2026)
       faixas: [
