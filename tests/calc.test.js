@@ -84,4 +84,34 @@ const rz0 = P.custoResina(Object.assign({}, resinaBase, { pecasBandeja: 0, vidaT
 assert.strictEqual(rz0.pecas, 1, "bandeja mínima de 1 peça");
 assert.ok(isFinite(rz0.total) && rz0.tela === 0 && rz0.fep === 0, "vidas zeradas");
 
-console.log("Todos os testes passaram:", 10, "grupos");
+// 11. Comparador de filamentos, conferido à mão (peça de 50 g fatiada com perfil de PLA)
+const cmp = P.compararFilamentos({
+  pesoG: 50, materialBase: "PLA", perdaPct: 0,
+  filamentos: [
+    { nome: "PLA", material: "PLA", precoRolo: 100, pesoRoloG: 1000 },
+    { nome: "PETG", material: "PETG", precoRolo: 110, pesoRoloG: 1000 },
+    { nome: "ABS", material: "ABS", precoRolo: 90, pesoRoloG: 1000 },
+    { nome: "PLA 800 g", material: "PLA", precoRolo: 90, pesoRoloG: 800 },
+    { nome: "vazio", material: "PLA", precoRolo: 0, pesoRoloG: 1000 }
+  ]
+});
+const [cPla, cPetg, cAbs, cPla800, cVazio] = cmp.itens;
+close(cPla.custoPeca, 5.00, "PLA custo por peça");
+assert.strictEqual(cPla.pecasPorRolo, 20, "PLA peças por rolo");
+close(cPetg.pesoPecaG, 50 * 1.27 / 1.24, "PETG pesa mais pela densidade");
+close(cPetg.custoPeca, 50 * 1.27 / 1.24 / 1000 * 110, "PETG custo por peça");
+assert.strictEqual(cPetg.pecasPorRolo, 19, "PETG peças por rolo");
+close(cAbs.custoPeca, 50 * 1.04 / 1.24 / 1000 * 90, "ABS custo por peça");
+assert.strictEqual(cAbs.pecasPorRolo, 23, "ABS peças por rolo");
+close(cPla800.precoKg, 112.5, "rolo de 800 g: preço por kg");
+close(cPla800.custoPeca, 5.625, "rolo de 800 g: custo por peça");
+assert.strictEqual(cPla800.pecasPorRolo, 16, "rolo de 800 g: peças");
+assert.strictEqual(cmp.maisBarato, 2, "ABS é o mais barato por peça");
+close(cPla.diferenca, 5.00 - cAbs.custoPeca, "diferença para o mais barato");
+assert.ok(!cVazio.valido && cVazio.diferenca === null, "rolo sem preço fica fora da comparação");
+// Perda de 10% e peça fatiada com perfil de PETG
+const cmp2 = P.compararFilamentos({ pesoG: 50, materialBase: "PETG", perdaPct: 10, filamentos: [{ material: "PLA", precoRolo: 100, pesoRoloG: 1000 }] });
+close(cmp2.itens[0].pesoPecaG, 50 * 1.24 / 1.27 * 1.1, "conversão a partir do PETG com perda");
+assert.strictEqual(cmp2.itens[0].nome, "PLA", "nome padrão é o material");
+
+console.log("Todos os testes passaram:", 11, "grupos");

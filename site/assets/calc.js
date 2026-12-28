@@ -4,7 +4,7 @@
 
   // Tabelas conferidas em 04/12/2026. Atualizadas pela rotina semanal quando as plataformas mudam.
   var TABELAS = {
-    atualizadoEm: "2026-12-20",
+    atualizadoEm: "2026-12-27",
     shopee: {
       // Política de comissão para vendedores CNPJ e CPF (vigente desde 01/10/2026)
       faixas: [
@@ -160,7 +160,37 @@
     };
   }
 
+  // Comparador de filamentos: custo de filamento da mesma peça em rolos diferentes.
+  // O fatiador mede volume; o peso muda com a densidade do material. Se a peça foi fatiada
+  // com o perfil de um material (materialBase), o peso em outro material é peso × dens / densBase.
+  function densidadeDe(m, padrao) {
+    return DENSIDADES[m] || num(padrao, DENSIDADES.PLA);
+  }
+  function compararFilamentos(e) {
+    var densBase = densidadeDe(e.materialBase, e.densidadeBase);
+    var perda = 1 + num(e.perdaPct) / 100;
+    var pesoBase = num(e.pesoG);
+    var itens = (e.filamentos || []).map(function (f, i) {
+      var dens = densidadeDe(f.material, f.densidade);
+      var pesoRolo = num(f.pesoRoloG);
+      var precoKg = pesoRolo > 0 ? num(f.precoRolo) / pesoRolo * 1000 : 0;
+      var pesoPeca = densBase > 0 ? pesoBase * dens / densBase * perda : 0;
+      return {
+        indice: i, nome: f.nome || f.material, material: f.material, densidade: dens,
+        precoKg: precoKg, pesoPecaG: pesoPeca, custoPeca: pesoPeca / 1000 * precoKg,
+        pecasPorRolo: pesoPeca > 0 ? Math.floor(pesoRolo / pesoPeca + 1e-9) : 0,
+        valido: pesoRolo > 0 && num(f.precoRolo) > 0
+      };
+    });
+    var validos = itens.filter(function (x) { return x.valido; });
+    var maisBarato = null;
+    validos.forEach(function (x) { if (maisBarato === null || x.custoPeca < maisBarato.custoPeca) maisBarato = x; });
+    itens.forEach(function (x) { x.diferenca = x.valido && maisBarato ? x.custoPeca - maisBarato.custoPeca : null; });
+    return { itens: itens, maisBarato: maisBarato ? maisBarato.indice : null };
+  }
+
   var api = {
+    compararFilamentos: compararFilamentos,
     TABELAS: TABELAS, CANAIS: CANAIS, DENSIDADES: DENSIDADES, custoResina: custoResina,
     custoPeca: custoPeca, faixasCanal: faixasCanal, taxaNoPreco: taxaNoPreco,
     precoSugerido: precoSugerido, resultadoNoPreco: resultadoNoPreco, calcular: calcular,
